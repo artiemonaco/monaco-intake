@@ -64,6 +64,7 @@ export default function TypeformStyle() {
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [animDir, setAnimDir] = useState("up");
   const [visible, setVisible] = useState(true);
   const inputRef = useRef(null);
@@ -77,13 +78,34 @@ export default function TypeformStyle() {
     if (inputRef.current) inputRef.current.focus();
   }, [current]);
 
+  const submitToFormspree = async (finalAnswers) => {
+    setSubmitting(true);
+    try {
+      const payload = {};
+      questions.forEach(q => {
+        if (finalAnswers[q.id]) {
+          payload[q.question] = finalAnswers[q.id];
+        }
+      });
+      await fetch("https://formspree.io/f/mdajgjbe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch (e) {
+      console.error("Submission error:", e);
+    }
+    setSubmitting(false);
+    setSubmitted(true);
+  };
+
   const goNext = () => {
     if (current < questions.length - 1) {
       setAnimDir("up");
       setVisible(false);
       setTimeout(() => { setCurrent(c => c + 1); setVisible(true); }, 220);
     } else {
-      setSubmitted(true);
+      submitToFormspree(answers);
     }
   };
 
@@ -100,6 +122,19 @@ export default function TypeformStyle() {
   };
 
   const answered = Object.values(answers).filter(v => v && String(v).trim()).length;
+
+  if (submitting) {
+    return (
+      <div style={{ minHeight: "100vh", background: "#080810", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Syne', sans-serif" }}>
+        <style>{`@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap'); * { box-sizing: border-box; margin: 0; padding: 0; }`}</style>
+        <div style={{ textAlign: "center" }}>
+          <div style={{ width: 48, height: 48, border: "3px solid #e8c547", borderTopColor: "transparent", borderRadius: "50%", margin: "0 auto 1.5rem", animation: "spin 0.8s linear infinite" }} />
+          <p style={{ color: "#555", fontSize: "0.85rem", fontFamily: "'Syne', sans-serif", letterSpacing: "0.1em" }}>SUBMITTING...</p>
+          <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+        </div>
+      </div>
+    );
+  }
 
   if (submitted) {
     return (
