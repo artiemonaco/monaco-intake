@@ -7,6 +7,7 @@ const questions = [
   { id: "gender", section: "Personal Info", type: "choice", question: "How do you identify?", choices: ["Male", "Female", "Prefer not to say"] },
   { id: "occupation", section: "Personal Info", type: "choice", question: "What's your work situation like?", choices: ["Desk job (sedentary)", "On my feet all day", "Mixed / varies", "Student", "Other"] },
   { id: "timezone", section: "Personal Info", type: "text", question: "Where are you based?", placeholder: "e.g. New York, EST", hint: "City and timezone" },
+  { id: "instagram", section: "Personal Info", type: "text", question: "What's your Instagram handle?", placeholder: "e.g. @yourhandle", hint: "So I can check in with you there" },
 
   { id: "weight", section: "Biometrics", type: "text", question: "What's your current body weight?", placeholder: "e.g. 185 lbs or 84 kg", hint: "Approximate is fine" },
   { id: "height", section: "Biometrics", type: "text", question: "How tall are you?", placeholder: "e.g. 5'11\" or 180 cm", hint: "" },
